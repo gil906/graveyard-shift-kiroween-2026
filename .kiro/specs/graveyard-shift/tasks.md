@@ -1,0 +1,38 @@
+# Implementation Tasks — Graveyard Shift
+
+- [x] 1. Scaffold repository structure, MIT `LICENSE`, `.gitignore` (preserving `.kiro/`), `requirements.txt`, and `Dockerfile`
+  - _Requirements: 1.1, 1.3_
+- [x] 2. Author Kiro specification, steering documents, and automation hooks under `/.kiro/`
+  - [x] 2.1 Create `.kiro/specs/graveyard-shift/{requirements.md,design.md,tasks.md}`
+  - [x] 2.2 Create `.kiro/steering/{product.md,tech.md,structure.md}`
+  - [x] 2.3 Create `.kiro/hooks/{on-save-audit.json,pre-commit-resurrection-check.json}`
+- [x] 3. Implement Pydantic data models (`app/models.py`) and curated CVE/EOL advisory catalog (`app/cve_catalog.py`)
+  - _Requirements: 2.3, 2.4_
+- [x] 4. Build core static analysis & resurrection engine (`app/analyzer.py`)
+  - [x] 4.1 Python AST analyzer (unused functions, unreachable code, unused imports, bare except, unsafe sinks, hardcoded secrets)
+  - [x] 4.2 JavaScript/TypeScript heuristic analyzer (`eval`, `innerHTML`, empty catch, unused functions, legacy `var`)
+  - [x] 4.3 `requirements.txt`, `package.json`, and `Dockerfile` dependency/EOL scanner
+  - [x] 4.4 Dependency Graveyard graph builder (`nodes` + `edges`)
+  - [x] 4.5 Unified diff Resurrection Plan generator + `apply_resurrection_plan()` re-scoring engine
+  - [x] 4.6 Evidence-linked Incident Post-Mortem timeline synthesizer
+  - _Requirements: 2.1, 2.2, 2.3, 2.4, 3.1, 3.2, 4.1, 4.3_
+- [x] 5. Author three realistic haunted sample codebases (`app/samples.py`)
+  - [x] 5.1 `billing-daemon-2019` (Python + Dockerfile + requirements.txt)
+  - [x] 5.2 `checkout-monolith-v1` (Node.js Express + package.json)
+  - [x] 5.3 `phantom-auth-service` (Python Auth Gateway + Dockerfile + requirements.txt)
+  - _Requirements: 1.1_
+- [x] 6. Implement FastAPI server (`app/main.py`) with `/health`, `/api/samples`, `/api/analyze`, `/api/analyze/upload`, `/api/resurrect/apply`, `/api/kiro/meta`, and static SPA routes
+  - _Requirements: 1.1, 1.2, 1.3, 3.2_
+- [x] 7. Build executive dark-mode SPA (`static/index.html`, `static/styles.css`, `static/app.js`)
+  - [x] 7.1 Calm hero bar (max 3 indicators) + collapsible 3-step guided onboarding banner
+  - [x] 7.2 Animated Haunt Score ring + Executive KPI strip + One-Click Resurrect CTA
+  - [x] 7.3 Findings & Code split workbench with cross-panel hover linking
+  - [x] 7.4 Resurrection Plan view with unified diff previews, live apply, and `.patch` download
+  - [x] 7.5 Interactive SVG Dependency Graveyard graph
+  - [x] 7.6 Incident Post-Mortem timeline with Markdown copy/export
+  - [x] 7.7 Slide-over Inspector Drawer (`•••`) with telemetry, `.kiro/` metadata, and JSON export
+  - _Requirements: 4.2, 5.1, 5.2, 5.3_
+- [x] 8. Write comprehensive `pytest` suite (`tests/`) covering health, samples, AST/JS/CVE analyzer, upload security, resurrection apply, Kiro metadata, and static assets
+  - _Requirements: All_
+- [x] 9. Write judge-ready `README.md`, `SUBMISSION.md`, and `demo/narration.txt`
+  - _Requirements: All_

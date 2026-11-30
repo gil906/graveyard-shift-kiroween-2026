@@ -1,0 +1,13 @@
+{
+  "enabled": true,
+  "name": "Pre-Commit Resurrection & Spec Verification",
+  "description": "Runs the pytest suite, verifies /health and all three haunted sample codebases, and checks that .kiro/ specs and tasks remain in sync before committing.",
+  "version": "1",
+  "when": {
+    "type": "userTriggered"
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Before committing: (1) Run pytest across tests/ and confirm 100% pass; (2) Verify .kiro/ is NOT listed in .gitignore and that LICENSE exists at repo root; (3) Confirm every requirement in .kiro/specs/graveyard-shift/requirements.md is reflected in app/ and static/; (4) Confirm zero private IPs or API keys exist in tracked files."
+  }
+}

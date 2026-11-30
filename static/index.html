@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Graveyard Shift — Legacy Code Resurrection &amp; Post-Mortem Workbench</title>
+  <meta name="description" content="Detect dead code, rotting dependencies, CVEs, and architectural ghosts — then generate one-click Resurrection Plans with unified diffs and an interactive Dependency Graveyard." />
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Calm Executive Top Bar (max 3 status indicators) -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
+            <path d="M12 3C7.58 3 4 6.58 4 11v8.5l2.5-2 2.5 2 3-2.4 3 2.4 2.5-2 2.5 2V11c0-4.42-3.58-8-8-8Z" stroke="currentColor" stroke-width="1.75" stroke-linejoin="round"/>
+            <circle cx="9.25" cy="11" r="1.25" fill="currentColor"/>
+            <circle cx="14.75" cy="11" r="1.25" fill="currentColor"/>
+          </svg>
+        </div>
+        <div class="brand-text">
+          <h1>Graveyard Shift</h1>
+          <p class="subtitle">Legacy Code Resurrection &amp; Incident Post-Mortem Workbench</p>
+        </div>
+      </div>
+
+      <div class="topbar-actions">
+        <span class="status-pill status-pill--violet" title="Built with Kiro specs, steering, and hooks">
+          <span class="dot"></span>Kiro Spec-Driven
+        </span>
+        <span class="status-pill status-pill--emerald" title="100% deterministic offline Python AST + CVE engine">
+          <span class="dot"></span>Offline AST Engine
+        </span>
+        <button id="inspectorToggleBtn" class="btn btn-ghost btn-icon" type="button" aria-label="Open Inspector Drawer" title="Open Telemetry &amp; Kiro Inspector">
+          <span>•••</span>
+          <span class="hide-sm">Inspector</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Collapsible 3-Step Guided Onboarding Banner -->
+    <section id="onboardingBanner" class="onboarding-banner" aria-label="Getting Started Guide">
+      <div class="onboarding-header">
+        <div class="onboarding-title">
+          <span class="eyebrow">HOW IT WORKS IN 30 SECONDS</span>
+          <span class="onboarding-summary">Turn haunted legacy code into reviewable resurrection patches and post-mortems.</span>
+        </div>
+        <button id="dismissOnboardingBtn" class="btn btn-text" type="button" aria-expanded="true">
+          Hide guide
+        </button>
+      </div>
+      <div id="onboardingSteps" class="steps-grid">
+        <div class="step-card">
+          <span class="step-num">1</span>
+          <div>
+            <strong>Pick or Upload</strong>
+            <p>Load a haunted legacy sample in 1 click or drop <code>.py</code>, <code>.js</code>, <code>requirements.txt</code>, <code>package.json</code>, <code>Dockerfile</code>, or <code>.zip</code>.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">2</span>
+          <div>
+            <strong>Inspect Ghosts &amp; Graph</strong>
+            <p>Hover any finding to cross-highlight exact source lines and trace blast radius in the Dependency Graveyard.</p>
+          </div>
+        </div>
+        <div class="step-card">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Resurrect in 1 Click</strong>
+            <p>Review unified diffs, apply fixes live to watch your Haunt Score drop, and export a <code>.patch</code> or post-mortem.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Step 1: Sample Selector & Upload Bar -->
+    <section class="source-panel" aria-label="Select or upload codebase">
+      <div class="source-panel-head">
+        <h2>1. Select a Haunted Codebase or Upload Your Own</h2>
+        <div class="upload-controls">
+          <label class="btn btn-secondary file-upload-btn" for="fileUploadInput">
+            Upload Files / .zip
+          </label>
+          <input id="fileUploadInput" type="file" multiple accept=".py,.js,.ts,.jsx,.tsx,.json,.txt,.yml,.yaml,.zip,Dockerfile" hidden />
+        </div>
+      </div>
+      <div id="sampleCards" class="sample-grid" role="list"></div>
+    </section>
+
+    <!-- Executive KPI Strip -->
+    <section id="kpiStrip" class="kpi-strip" aria-label="Codebase Health Summary">
+      <div class="kpi-ring-card">
+        <div class="score-ring-wrap">
+          <svg class="score-ring" viewBox="0 0 100 100" aria-hidden="true">
+            <circle class="ring-track" cx="50" cy="50" r="42" />
+            <circle id="hauntScoreArc" class="ring-fill" cx="50" cy="50" r="42" stroke-dasharray="263.89" stroke-dashoffset="263.89" />
+          </svg>
+          <div class="score-ring-center">
+            <span id="hauntScoreValue" class="score-num">--</span>
+            <span class="score-label">Haunt</span>
+          </div>
+        </div>
+        <div class="kpi-ring-meta">
+          <div class="grade-row">
+            <span id="healthGradeBadge" class="grade-badge">-</span>
+            <span id="projectTitleDisplay" class="project-name">Loading sample...</span>
+          </div>
+          <p id="reportSummaryText" class="report-summary">Select a sample codebase above to begin static AST and CVE analysis.</p>
+        </div>
+      </div>
+
+      <div class="kpi-metrics-grid">
+        <div class="metric-tile">
+          <span class="metric-label">Dead Code</span>
+          <strong id="metricDeadCode" class="metric-val">0</strong>
+          <span class="metric-sub">Unused &amp; unreachable</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">CVEs &amp; EOL</span>
+          <strong id="metricCves" class="metric-val metric-val--crimson">0</strong>
+          <span class="metric-sub">Rotting deps &amp; images</span>
+        </div>
+        <div class="metric-tile">
+          <span class="metric-label">Arch Ghosts</span>
+          <strong id="metricGhosts" class="metric-val metric-val--amber">0</strong>
+          <span class="metric-sub">Silent traps &amp; secrets</span>
+        </div>
+        <div class="metric-tile metric-tile--cta">
+          <span class="metric-label">Projected Score</span>
+          <div class="projected-row">
+            <strong id="metricProjected" class="metric-val metric-val--emerald">0</strong>
+            <span class="metric-sub">/ 100</span>
+          </div>
+          <button id="resurrectAllBtn" class="btn btn-primary btn-sm" type="button">
+            Resurrect All
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Resurrection Outcome Banner (shown after apply) -->
+    <div id="resurrectionToast" class="resurrection-toast" hidden role="status" aria-live="polite">
+      <div class="toast-body">
+        <span class="toast-icon">✦</span>
+        <span id="resurrectionToastText"></span>
+      </div>
+      <div class="toast-actions">
+        <button id="downloadPatchToastBtn" class="btn btn-secondary btn-sm" type="button">Download .patch</button>
+        <button id="resetSampleBtn" class="btn btn-text btn-sm" type="button">Reset Original</button>
+      </div>
+    </div>
+
+    <!-- Main Workbench Tabs -->
+    <nav class="tab-bar" role="tablist" aria-label="Workbench Views">
+      <button class="tab-btn is-active" role="tab" aria-selected="true" data-tab="findings">
+        Findings &amp; Code <span id="tabFindingsCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="resurrection">
+        Resurrection Plan <span id="tabPlanCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="graveyard">
+        Dependency Graveyard <span id="tabGraphCount" class="tab-count">0</span>
+      </button>
+      <button class="tab-btn" role="tab" aria-selected="false" data-tab="postmortem">
+        Incident Post-Mortem
+      </button>
+    </nav>
+
+    <!-- TAB 1: Findings & Code Split View -->
+    <main id="tab-findings" class="tab-panel is-active" role="tabpanel">
+      <div class="split-workbench">
+        <div class="panel-card findings-pane">
+          <div class="panel-head">
+            <h3>Detected Ghosts &amp; Rot</h3>
+            <div class="filter-pills" id="categoryFilters">
+              <button class="filter-pill is-active" data-filter="all" type="button">All</button>
+              <button class="filter-pill" data-filter="cve_vulnerability" type="button">CVEs</button>
+              <button class="filter-pill" data-filter="dead_code" type="button">Dead Code</button>
+              <button class="filter-pill" data-filter="architectural_ghost" type="button">Ghosts</button>
+              <button class="filter-pill" data-filter="rotting_dependency" type="button">EOL</button>
+            </div>
+          </div>
+          <div id="findingsList" class="findings-list"></div>
+        </div>
+
+        <div class="panel-card code-pane">
+          <div class="panel-head">
+            <div id="fileTabs" class="file-tabs" role="tablist"></div>
+            <span id="codeLineIndicator" class="code-indicator">Hover a finding to jump</span>
+          </div>
+          <div id="codeViewer" class="code-viewer" tabindex="0"></div>
+        </div>
+      </div>
+    </main>
+
+    <!-- TAB 2: Resurrection Plan -->
+    <section id="tab-resurrection" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-card">
+        <div class="panel-head panel-head--wrap">
+          <div>
+            <h3>One-Click Resurrection Plan</h3>
+            <p class="panel-sub">Review unified diffs before applying. Applying re-runs the AST &amp; CVE engine live.</p>
+          </div>
+          <div class="plan-actions">
+            <button id="applySelectedBtn" class="btn btn-primary" type="button">Apply Selected Fixes</button>
+            <button id="downloadPatchBtn" class="btn btn-secondary" type="button">Download .patch</button>
+          </div>
+        </div>
+        <div id="resurrectionList" class="resurrection-list"></div>
+      </div>
+    </section>
+
+    <!-- TAB 3: Interactive Dependency Graveyard -->
+    <section id="tab-graveyard" class="tab-panel" role="tabpanel" hidden>
+      <div class="split-workbench split-workbench--graph">
+        <div class="panel-card graph-pane">
+          <div class="panel-head panel-head--wrap">
+            <div>
+              <h3>Dependency Graveyard Graph</h3>
+              <p class="panel-sub">Click or hover any node to inspect haunted dependencies and blast radius.</p>
+            </div>
+            <div class="graph-legend">
+              <span class="legend-item"><i class="swatch swatch--healthy"></i>Healthy</span>
+              <span class="legend-item"><i class="swatch swatch--warning"></i>Warning</span>
+              <span class="legend-item"><i class="swatch swatch--haunted"></i>Haunted</span>
+              <span class="legend-item"><i class="swatch swatch--critical"></i>Critical</span>
+            </div>
+          </div>
+          <div id="graphCanvasWrap" class="graph-canvas-wrap">
+            <svg id="graveyardSvg" class="graveyard-svg" viewBox="0 0 820 440" role="img" aria-label="Interactive Dependency Graveyard Graph"></svg>
+          </div>
+        </div>
+
+        <div class="panel-card node-detail-pane">
+          <div class="panel-head">
+            <h3>Node Inspector</h3>
+          </div>
+          <div id="graphNodeDetail" class="node-detail-body">
+            <p class="muted">Select a file, package, runtime, or architectural ghost in the graph to inspect its findings and upgrade path.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TAB 4: Incident Post-Mortem -->
+    <section id="tab-postmortem" class="tab-panel" role="tabpanel" hidden>
+      <div class="panel-card">
+        <div class="panel-head panel-head--wrap">
+          <div>
+            <h3>Evidence-Linked Incident Post-Mortem</h3>
+            <p class="panel-sub">Causal timeline reconstructing how latent rot and silent failure traps escalate into 2:00 AM outages.</p>
+          </div>
+          <button id="copyPostMortemBtn" class="btn btn-secondary" type="button">Copy Markdown</button>
+        </div>
+        <div id="postMortemTimeline" class="timeline"></div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Graveyard Shift · Built with Kiro Spec-Driven Development · MIT License</span>
+      <span>100% Local &amp; Deterministic Analysis — Zero External API Keys Required</span>
+    </footer>
+  </div>
+
+  <!-- Slide-Over Inspector Drawer (Deep Telemetry & .kiro/ Metadata) -->
+  <div id="drawerBackdrop" class="drawer-backdrop" hidden></div>
+  <aside id="inspectorDrawer" class="inspector-drawer" aria-label="Inspector Drawer" hidden>
+    <div class="drawer-head">
+      <div>
+        <h3>Workbench Inspector</h3>
+        <p class="panel-sub">Engine telemetry, Kiro specs, and raw export</p>
+      </div>
+      <button id="closeInspectorBtn" class="btn btn-ghost btn-sm" type="button" aria-label="Close Inspector">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <section class="drawer-section">
+        <h4>Analyzer Telemetry</h4>
+        <dl id="telemetryList" class="kv-list"></dl>
+      </section>
+
+      <section class="drawer-section">
+        <h4>Kiro Spec-Driven Artifacts (<code>/.kiro/</code>)</h4>
+        <div id="kiroMetaContainer" class="kiro-meta">Loading Kiro metadata...</div>
+      </section>
+
+      <section class="drawer-section">
+        <h4>Export Raw Report</h4>
+        <button id="downloadJsonBtn" class="btn btn-secondary btn-full" type="button">Download Analysis JSON</button>
+      </section>
+    </div>
+  </aside>
+
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

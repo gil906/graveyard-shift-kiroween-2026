@@ -1,0 +1,13 @@
+Every engineering team has that one legacy service nobody wants to touch. It is running on an end-of-life container, pinned to packages with critical CVEs, full of dead functions from five years ago, and wrapped in a bare except block that silently swallows errors at two in the morning. When it finally breaks, you spend hours hunting through dead branches just to figure out what happened.
+
+That is why we built Graveyard Shift for Kiroween twenty twenty-six. Graveyard Shift is a legacy code resurrection and incident post-mortem workbench built with Kiro spec-driven development, and it runs completely locally with zero external API keys required.
+
+Here is how it works in thirty seconds. When you open the workbench, you can upload your own Python, JavaScript, package manifest, Dockerfile, or zip archive, or pick one of three realistic haunted repositories in a single click. Let us look at Legacy Billing Daemon from twenty nineteen.
+
+In milliseconds, our Python AST and CVE advisory engine scans all four files and surfaces a Haunt Score of one hundred, Grade F. Instead of dumping raw logs onto the screen, the workspace stays calm and focused. As you hover over any finding on the left, like this unsafe yaml dot load call or this bare except trap, the code viewer on the right jumps straight to the exact haunted line.
+
+Switch over to the Dependency Graveyard tab, and you can trace the entire blast radius visually. Clicking on PyYAML five point three or Python three point seven slim reveals the exact CVE identifier and the safe upgrade target.
+
+Now here is the best part. Open the Resurrection Plan tab. Every finding is paired with a real, reviewable unified diff. When you click Resurrect All, Graveyard Shift applies those patches directly to the files, re-runs the entire static analyzer live, and drops the Haunt Score right in front of you. You can download the combined dot patch file immediately, and copy an evidence-linked Incident Post-Mortem in Markdown for your team.
+
+Everything in Graveyard Shift was guided by our dot kiro directory, including EARS requirements, technical design specs, steering docs, and automated audit hooks, which you can inspect right inside the slide-over Inspector drawer. Give Graveyard Shift a try and bring your legacy code back to life.

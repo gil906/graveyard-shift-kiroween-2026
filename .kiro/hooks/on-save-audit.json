@@ -1,0 +1,18 @@
+{
+  "enabled": true,
+  "name": "On-Save Haunted Code & Secret Audit",
+  "description": "Audits edited backend analyzer modules and frontend assets for hardcoded secrets, missing type annotations, or horizontal overflow regressions.",
+  "version": "1",
+  "when": {
+    "type": "fileEdited",
+    "patterns": [
+      "app/**/*.py",
+      "static/**/*.css",
+      "static/**/*.js"
+    ]
+  },
+  "then": {
+    "type": "askAgent",
+    "prompt": "Review the modified file against .kiro/steering/tech.md and .kiro/steering/product.md. Verify: (1) no hardcoded secrets, tokens, or private IPs were introduced; (2) Python analyzer changes handle malformed syntax safely without unhandled 500s; (3) CSS edits preserve 0px horizontal overflow (min-width: 0 on grid children, contained pre/code scrolling). Report any violations concisely."
+  }
+}
