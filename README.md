@@ -5,13 +5,15 @@
 Built for **Kiroween 2026** using **Kiro Spec-Driven Development** (`.kiro/specs/`, `.kiro/steering/`, and `.kiro/hooks/`). Runs 100% locally and deterministically with zero external API keys required.
 
 - **Live Interactive Workbench:** https://graveyardshift.gilbertcv.com
-- **Demo Video (1080p HD):** https://youtu.be/UuaBOmL1tmI
+- **Demo Video (1080p HD):** https://youtu.be/qGgUfX_laE8
 
-### Screenshots
+![Graveyard Shift Legacy Restoration Workbench](docs/images/01-cover.jpg)
 
-| Findings & Haunted Code Viewer | Dependency Graveyard & Kiro Inspector | One-Click Resurrection Patches |
+### Visual Overview
+
+| Legacy System Restoration | Codebase Archaeology & Review | Automated Resurrection Pipeline |
 | :---: | :---: | :---: |
-| ![Graveyard Shift Findings](docs/images/01-findings-code-haunt.png) | ![Graveyard Shift Dependency Graveyard](docs/images/02-dependency-graveyard.png) | ![Graveyard Shift Resurrected](docs/images/03-resurrected-patches.png) |
+| ![Graveyard Shift Restoration Workbench](docs/images/01-cover.jpg) | ![Graveyard Shift Codebase Archaeology](docs/images/02-workflow.jpg) | ![Graveyard Shift Architecture Diorama](docs/images/03-architecture.jpg) |
 
 ---
 
