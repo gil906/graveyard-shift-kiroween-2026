@@ -1,5 +1,9 @@
 # Graveyard Shift — Devpost Submission (Kiroween 2026)
 
+- **Live Interactive Workbench:** https://graveyardshift.gilbertcv.com
+- **Demo Video (1080p HD):** https://youtu.be/UuaBOmL1tmI
+- **GitHub Repository:** https://github.com/gil906/graveyard-shift-kiroween-2026
+
 ## Inspiration
 Every production team inherits a "haunted" service: a 2019 billing cron or checkout monolith still running on an End-of-Life container, pinned to packages with critical CVEs, cluttered with dead functions nobody dares delete, and wrapped in a bare `except:` block that silently swallows errors at 2:00 AM. Traditional linters dump hundreds of noisy warnings without showing **why** a codebase is dangerous or **how** to fix it safely. We built **Graveyard Shift** to turn legacy archaeology into a calm, visual, one-click resurrection workflow.
 

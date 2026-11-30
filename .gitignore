@@ -22,5 +22,6 @@ build/
 Thumbs.db
 .vscode/
 .idea/
+demo/*.mp4
 
 # Note: .kiro/ is intentionally tracked in version control for spec-driven development.

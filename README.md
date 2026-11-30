@@ -4,6 +4,15 @@
 
 Built for **Kiroween 2026** using **Kiro Spec-Driven Development** (`.kiro/specs/`, `.kiro/steering/`, and `.kiro/hooks/`). Runs 100% locally and deterministically with zero external API keys required.
 
+- **Live Interactive Workbench:** https://graveyardshift.gilbertcv.com
+- **Demo Video (1080p HD):** https://youtu.be/UuaBOmL1tmI
+
+### Screenshots
+
+| Findings & Haunted Code Viewer | Dependency Graveyard & Kiro Inspector | One-Click Resurrection Patches |
+| :---: | :---: | :---: |
+| ![Graveyard Shift Findings](docs/images/01-findings-code-haunt.png) | ![Graveyard Shift Dependency Graveyard](docs/images/02-dependency-graveyard.png) | ![Graveyard Shift Resurrected](docs/images/03-resurrected-patches.png) |
+
 ---
 
 ## How It Works in 30 Seconds
